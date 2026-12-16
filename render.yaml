@@ -1,0 +1,21 @@
+# One Render web service that serves both the game server and the web app.
+services:
+  - type: web
+    name: bullseye
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RECONNECT_GRACE_SECONDS
+        value: "120"
+      # Only needed if the web app is hosted somewhere else (e.g. Vercel).
+      - key: CORS_ORIGINS
+        sync: false
